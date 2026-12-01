@@ -1,6 +1,6 @@
 ![flake2installer](logo.webp)
 
-An opinionated NixOS USB installer that installs NixOS with LUKS encryption (`systemd-repart`) and your custom NixOS configuration in one go.
+An opinionated NixOS USB installer that installs NixOS and your custom NixOS configuration in one go.
 
 # Usage
 
