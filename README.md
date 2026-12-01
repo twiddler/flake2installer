@@ -1,5 +1,9 @@
 ![flake2installer](logo.webp)
 
+An opinionated NixOS USB installer that installs NixOS and your custom NixOS configuration in one go.
+
+# Motivation
+
 I want a NixOS installation medium that
 
 1. installs NixOS and
