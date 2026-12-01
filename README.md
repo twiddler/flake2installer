@@ -4,10 +4,12 @@ An opinionated NixOS USB installer that installs NixOS and your custom NixOS con
 
 # Motivation
 
-I want a NixOS installation medium that
+I want a NixOS installation medium that installs
 
-1. installs NixOS and
-2. installs my custom configuration at the same time.
+1. NixOS and
+2. my custom configuration
+
+at the same time.
 
 The default GUI installer (Calamares) does not support installing a custom NixOS configuration, so I have to use other tools.
 
