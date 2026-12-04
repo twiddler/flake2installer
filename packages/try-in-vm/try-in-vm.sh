@@ -10,6 +10,13 @@ mkdir -p "$vm"
 [[ -e "$disk" ]] || qemu-img create -f qcow2 "$disk" 40G
 [[ -e "$vars" ]] || install -m600 "$firmware/edk2-i386-vars.fd" "$vars"
 
+display_args=()
+if [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+  display_args=(-display sdl)
+elif [[ -n "${DISPLAY:-}" ]]; then
+  display_args=(-display gtk)
+fi
+
 exec qemu-system-x86_64 \
   -machine q35,accel=kvm:tcg \
   -m 4096 -smp 4 \
@@ -19,4 +26,4 @@ exec qemu-system-x86_64 \
   -cdrom "$iso" \
   -boot order=cd,menu=on \
   -nic user,model=virtio-net-pci \
-  -display gtk
+  "${display_args[@]}"
