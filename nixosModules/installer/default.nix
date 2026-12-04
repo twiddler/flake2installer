@@ -18,7 +18,7 @@ in
     (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix")
   ];
 
-  options.installifier.dist = lib.mkOption {
+  options.flake2installer.dist = lib.mkOption {
     type = lib.types.path;
     description = "Flake directory containing the target NixOS configuration (flake.nix, flake.lock, and modules) to bundle into /iso/dist on the installation medium.";
   };
@@ -26,8 +26,8 @@ in
   config = {
     assertions = [
       {
-        assertion = builtins.pathExists (config.installifier.dist + "/flake.nix");
-        message = "installifier.dist must contain a flake.nix";
+        assertion = builtins.pathExists (config.flake2installer.dist + "/flake.nix");
+        message = "flake2installer.dist must contain a flake.nix";
       }
     ];
 
@@ -58,7 +58,7 @@ in
         target = "/installer";
       }
       {
-        source = config.installifier.dist;
+        source = config.flake2installer.dist;
         target = "/dist";
       }
     ];

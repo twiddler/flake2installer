@@ -1,6 +1,4 @@
 {
-  description = "installifier — opinionated NixOS USB installer";
-
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.05";
   };
@@ -27,7 +25,7 @@
           inherit system;
           modules = [
             self.nixosModules.default
-            { installifier.dist = dist; }
+            { flake2installer.dist = dist; }
           ]
           ++ liveModules;
         }).config.system.build.isoImage;

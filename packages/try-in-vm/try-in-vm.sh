@@ -1,6 +1,6 @@
 iso=$(resolve_iso "try-in-vm [ISO_FILE | RESULT_DIR]" "$@")
 
-vm="${XDG_STATE_HOME:-$HOME/.local/state}/installifier/iso-vm"
+vm="${XDG_STATE_HOME:-$HOME/.local/state}/flake2installer/iso-vm"
 disk="$vm/disk.qcow2"
 vars="$vm/vars.fd"
 firmware="$(dirname "$(realpath "$(command -v qemu-system-x86_64)")")/../share/qemu"

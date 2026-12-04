@@ -23,19 +23,19 @@ Add this repository as a flake input in your configuration repository and pass a
 {
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.05";
-    installifier = {
-      url = "github:twiddler/installifier";
+    flake2installer = {
+      url = "github:twiddler/flake2installer";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
   outputs =
-    { nixpkgs, installifier, ... }:
+    { nixpkgs, flake2installer, ... }:
     let
       system = "x86_64-linux";
     in
     {
-      packages.${system}.iso = installifier.lib.mkInstallerIso {
+      packages.${system}.iso = flake2installer.lib.mkInstallerIso {
         inherit system;
         dist = ./dist;
         # Optional: customize the live ISO environment itself
@@ -45,8 +45,8 @@ Add this repository as a flake input in your configuration repository and pass a
       # Optional: expose `burn` and `try-in-vm` in a dev shell
       devShells.${system}.default = nixpkgs.legacyPackages.${system}.mkShell {
         packages = [
-          installifier.packages.${system}.burn
-          installifier.packages.${system}.try-in-vm
+          flake2installer.packages.${system}.burn
+          flake2installer.packages.${system}.try-in-vm
         ];
       };
     };
@@ -68,7 +68,7 @@ Add this repository as a flake input in your configuration repository and pass a
    $ try-in-vm
 
    // Otherwise:
-   $ nix run github:twiddler/installifier#try-in-vm
+   $ nix run github:twiddler/flake2installer#try-in-vm
    ```
 
 3. Flash it onto a USB drive (erases the selected USB drive):
@@ -78,7 +78,7 @@ Add this repository as a flake input in your configuration repository and pass a
    $ burn
 
    // Otherwise:
-   $ nix run github:twiddler/installifier#burn
+   $ nix run github:twiddler/flake2installer#burn
    ```
 
 # Prerequisites
